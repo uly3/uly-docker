@@ -16,7 +16,7 @@ WORKDIR /opt/bedrock
 
 # minecraft.net wants a browser User-Agent before it hands over the zip
 RUN curl -fL -A "Mozilla/5.0" -o server.zip "https://www.minecraft.net/bedrockdedicatedserver/bin-linux/bedrock-server-${BDS_VERSION}.zip" \
- && unzip -q server.zip \ 
+ && unzip -q server.zip \
  && rm server.zip \
  && chmod +x bedrock_server
 

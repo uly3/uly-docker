@@ -18,7 +18,7 @@ flowchart LR
 - Runs as a non-root `minecraft` user
 - NetherNet out of the box: `transport=nethernet`, `server-udp-ports=19132`
 - The world and settings live in a named volume and survive rebuilds
-- Comes back after a crash or a reboot. A health check watches the join port, and logs are capped at 30 MB
+- Comes back after a crash or a reboot, and logs are capped at 30 MB
 
 ## Requirements
 
@@ -47,7 +47,7 @@ Run these from this folder. Compose uses the service name `bedrock`; plain `dock
 
 | Task | Command |
 |---|---|
-| Status | `docker compose ps` — shows `healthy` once the join port answers |
+| Status | `docker compose ps` |
 | Live log | `docker compose logs -f` |
 | Server console | `docker attach docker-minecraft-server`, then type commands (`list`, `say hi`). Leave with **Ctrl+P, Ctrl+Q**, never Ctrl+C |
 | **Safe restart** | Type `stop` in the console. It saves and quits, and Docker starts it again |
@@ -140,7 +140,6 @@ A NetherNet join goes through two doors: a knock on **TCP** 19132, then gameplay
 | `InitialConnection-45` | The allow-list turned the player away | `allowlist add "<gamertag>"` |
 | "Outdated server" or "Outdated client" | The versions differ | [Update](#updating-bedrock) the server, or the player updates |
 | `TRANSPORT TYPE ERROR` in the log | The server is on the old RakNet transport | `transport=nethernet` in `server.properties` |
-| `unhealthy` in `docker compose ps` | The join port isn't answering | `docker compose logs` |
 
 To see the network settings: `docker compose exec bedrock grep -E '^(server-port|server-udp-ports|transport)=' server.properties`
 
@@ -154,6 +153,6 @@ NetherNet tells each player which address to use for gameplay. On Docker's defau
 
 | File | What it does |
 |---|---|
-| `Dockerfile` | The image: Debian 13 slim, BDS `BDS_VERSION`, the NetherNet settings, the health check |
+| `Dockerfile` | The image: Debian 13 slim, BDS `BDS_VERSION`, the NetherNet settings |
 | `docker-compose.yml` | How it runs: host network, the `server-data` volume, restart policy, console, log limits |
 | `.dockerignore` | Sends only the `Dockerfile` to the builder, so `.env` files, worlds and backups never reach it |
