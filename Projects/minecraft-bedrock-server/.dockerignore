@@ -1,0 +1,7 @@
+# The Dockerfile copies nothing into the image, so nothing else goes to the builder —
+# keeps .env files, worlds and backups out of the build.
+*
+!Dockerfile
+
+# Adding a COPY line later? Allow that file here too, e.g.:
+# !my-script.py

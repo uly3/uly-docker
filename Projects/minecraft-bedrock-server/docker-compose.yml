@@ -1,0 +1,29 @@
+name: docker-minecraft-bedrock-server
+
+services:
+  bedrock:
+    build: .                                 # the Dockerfile in this folder (BDS_VERSION is set there)
+    image: docker-minecraft-bedrock-image:v1 # the name the built image gets
+    container_name: docker-minecraft-server
+
+    restart: unless-stopped                  # back after a crash, a console `stop` or a reboot
+    init: true                               # tiny init as PID 1: passes signals on, cleans up child processes
+
+    network_mode: host                       # NetherNet tells players the server's address — it must be the host's
+
+    environment:
+      TZ: America/Chicago                    # log timestamps — any tz database name
+   
+    volumes:
+    - server-data:/opt/bedrock               # server, world and settings — survives rebuilds
+
+    stdin_open: true                         # keeps the console open for `docker attach`
+    tty: true
+
+    logging:
+      options:
+        max-size: "10m"                      # 3 files × 10 MB, then the oldest is dropped
+        max-file: "3"
+
+volumes:
+  server-data:
